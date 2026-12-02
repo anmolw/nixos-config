@@ -26,6 +26,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     catppuccin.url = "github:catppuccin/nix";
+    rex = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
+    };
   };
 
   outputs =
@@ -112,6 +116,7 @@
             specialArgs = { inherit inputs; };
             modules = [
               inputs.sops-nix.nixosModules.default
+              inputs.rex.nixosModules.default
               inputs.disko.nixosModules.disko
               ./hosts/vega/configuration.nix
             ];
