@@ -28,8 +28,7 @@
 
   # Secrets setup
   sops.defaultSopsFile = ../../secrets/blade.yaml;
-  sops.defaultSopsFormat = "yaml";
-  sops.age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+  sops.age.keyFile = "/var/lib/sops-nix/key.txt";
 
   # Nix settings
   nix.settings = {
